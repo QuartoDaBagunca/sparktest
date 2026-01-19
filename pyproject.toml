@@ -7,13 +7,11 @@ license = "Apache-License-2.0"
 
 [tool.poetry.dependencies]
 pandas = "^2.0.0"
-pyarrow = "^21.0.0"
-pyspark = "~4.0.0"
-python = ">=3.13"
+pyarrow = "^14.0.0"
+python = "3.8.13"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.2.4"
-mypy = "^1.18.0"
+pytest = "^7.4.0"
 ruff = "^0.14.0"
 
 [build-system]
@@ -79,3 +77,4 @@ quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
+# Allow 

@@ -6,7 +6,7 @@ import pytest
 from pyspark.sql import SparkSession
 from pyspark.sql.types import DoubleType, StructField
 
-from data_transformations.citibike import distance_transformer
+from data_transformations.tripdata import distance_transformer
 
 BASE_COLUMNS = [
     "tripduration",
@@ -98,7 +98,7 @@ def test_should_maintain_all_data_it_reads(spark_session: SparkSession) -> None:
     assert expected_schema.issubset(actual_schema)
 
 
-@pytest.mark.skip
+# @pytest.mark.skip
 def test_should_add_distance_column_with_calculated_distance(
     spark_session: SparkSession,
 ) -> None:
@@ -118,6 +118,8 @@ def test_should_add_distance_column_with_calculated_distance(
     )
     expected_distance_schema = StructField("distance", DoubleType(), nullable=True)
     actual_distance_schema = actual_dataframe.schema["distance"]
+    
+    expected_distance_schema.show(20)
 
     assert expected_distance_schema == actual_distance_schema
     assert expected_dataframe.collect() == actual_dataframe.collect()
